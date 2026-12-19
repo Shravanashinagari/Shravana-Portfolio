@@ -66,10 +66,9 @@
 .indexCardText small{grid-column:1/-1;color:var(--accent-strong);font-size:9px}
 .indexCardText strong{font-size:14px}.indexCardText svg{color:var(--accent)}
 .contact .socials{margin-top:20px}.contact .socials a{padding:9px 12px;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
-.contactForm label{transition:color .2s}.contactForm label:focus-within{color:var(--accent-strong)}
-.contactForm input,.contactForm textarea{transition:border-color .2s,box-shadow .2s}
-.contactForm input:focus,.contactForm textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
-.formFeedback{border-radius:8px;padding:10px 12px}.formFeedback.success{color:#346044;background:#e4f0e5}.formFeedback.error{color:#862f43;background:#f9e4e8}
+.emailCard{padding:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.emailIcon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--accent)}
+.emailCard h3{margin:0}.emailCard p{color:var(--muted);line-height:1.65;max-width:380px}
 @media(max-width:1000px){.desktopNav{display:none}}
 @media(min-width:1001px){.mobileNav{display:none}}
 @media(max-width:680px){

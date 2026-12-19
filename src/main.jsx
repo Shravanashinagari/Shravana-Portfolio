@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, MotionConfig, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, ChevronRight, Code2, FileText, Github, GraduationCap, Linkedin, Menu, Moon, Pause, Play, Search, Sparkles, Sun, Trophy, X } from 'lucide-react';
+import { ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BriefcaseBusiness, ChevronRight, Code2, FileText, Github, GraduationCap, Linkedin, Mail, Menu, Moon, Pause, Play, Search, Sparkles, Sun, Trophy, X } from 'lucide-react';
 import './style.css';
 import './studio.css';
 import { CountUp, CursorAccent, MagneticLink, ProjectPreview } from './StudioParts';
@@ -144,9 +144,6 @@ function App() {
   const [query,setQuery] = useState('');
   const [filter,setFilter] = useState('All');
   const [selected,setSelected] = useState(null);
-  const [status,setStatus] = useState('');
-  const [statusType,setStatusType] = useState('');
-  const [sending,setSending] = useState(false);
   useEffect(() => {
     fetch('/api/portfolio').then(r => { if (!r.ok) throw Error(); return r.json(); }).then(setData)
       .catch(() => setError('Unable to load the portfolio. Please refresh the page.'));
@@ -166,15 +163,6 @@ function App() {
     document.body.style.overflow = palette || selected || (data && intro && !reduced) ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [palette,selected,data,intro,reduced]);
-  async function submit(e) {
-    e.preventDefault(); const form = e.currentTarget; setSending(true); setStatus(''); setStatusType('');
-    try {
-      const r = await fetch('/api/contact',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.fromEntries(new FormData(form))) });
-      const result = await r.json(); if (!r.ok) throw Error(result.error);
-      setStatus(result.message); setStatusType('success'); form.reset();
-    } catch (err) { setStatus(err.message || 'Unable to send your message.'); setStatusType('error'); }
-    finally { setSending(false); }
-  }
   if (!data) return <div className="loading">{error || 'Loading portfolio…'}</div>;
   const { profile:p, projects } = data;
   const categories = ['All', ...new Set(projects.map(v => v.category))];
@@ -255,13 +243,13 @@ function App() {
             <a href={p.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>
           </div>
         </div>
-        <form className="panel contactForm" onSubmit={submit} onInput={() => { if (status) { setStatus(''); setStatusType(''); } }}>
-          <label>Name<input name="name" required maxLength="100" placeholder="Your name"/></label>
-          <label>Email<input name="email" type="email" required maxLength="254" placeholder="you@example.com"/></label>
-          <label>Message<textarea name="message" required maxLength="5000" rows="4" placeholder="Your message"/></label>
-          <button className="primary" disabled={sending}>{sending ? 'Sending…' : 'Send message'} <ArrowRight size={16}/></button>
-          {status && <p role="status" className={'formFeedback ' + statusType}>{status}</p>}
-        </form>
+        <div className="panel emailCard">
+          <span className="emailIcon"><Mail size={23}/></span>
+          <h3>Send me an email</h3>
+          <p>For job opportunities, collaborations or a quick introduction, reach out by email.</p>
+          <a className="primary" href={'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(p.email) + '&su=' + encodeURIComponent('Portfolio inquiry')} target="_blank" rel="noreferrer">Email me with Gmail <ArrowUpRight size={16}/></a>
+          <a className="textButton" href={'mailto:' + p.email + '?subject=' + encodeURIComponent('Portfolio inquiry')}>Use another email app <ArrowRight size={16}/></a>
+        </div>
       </motion.section>
     </main>
     <footer className="footer"><div className="wrap">© {new Date().getFullYear()} {p.name}<a href="#home">Back to top ↑</a></div></footer>
